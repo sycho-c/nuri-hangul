@@ -25,6 +25,7 @@ type ProgressState = {
     progress: Partial<Omit<RegionProgress, "id">>,
   ) => void;
   completeMemoryMeadowStage: (stageNumber: number) => void;
+  completeEchoLakeTeaser: () => void;
 };
 
 const defaultRegions: Record<RegionId, RegionProgress> = {
@@ -37,7 +38,7 @@ const defaultRegions: Record<RegionId, RegionProgress> = {
   "echo-lake": {
     id: "echo-lake",
     completedStages: 0,
-    totalStages: 5,
+    totalStages: 1,
     status: "locked",
     teaserAvailable: false,
   },
@@ -101,10 +102,22 @@ export const useProgressStore = create<ProgressState>()(
             },
           };
         }),
+      completeEchoLakeTeaser: () =>
+        set((state) => ({
+          regions: {
+            ...state.regions,
+            "echo-lake": {
+              ...state.regions["echo-lake"],
+              completedStages: 1,
+              status: "locked",
+              teaserAvailable: false,
+            },
+          },
+        })),
     }),
     {
       name: "nuri-hangul-progress",
-      version: 2,
+      version: 3,
       migrate: (persistedState) => {
         const state = persistedState as ProgressState | undefined;
 
@@ -115,6 +128,7 @@ export const useProgressStore = create<ProgressState>()(
         const memoryCompleted =
           state.regions["memory-meadow"]?.completedStages >=
           defaultRegions["memory-meadow"].totalStages;
+        const echoCompleted = state.regions["echo-lake"]?.completedStages >= 1;
 
         return {
           ...state,
@@ -124,7 +138,9 @@ export const useProgressStore = create<ProgressState>()(
             "echo-lake": {
               ...defaultRegions["echo-lake"],
               ...state.regions["echo-lake"],
-              teaserAvailable: memoryCompleted,
+              totalStages: 1,
+              status: "locked",
+              teaserAvailable: memoryCompleted && !echoCompleted,
             },
           },
         };
