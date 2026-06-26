@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { CONSONANT_STAGES } from "@data/consonantStages";
 import { useProgressStore } from "@features/progress/progressStore";
 import { GameShell } from "@shared/layouts/GameShell";
-import { MEMORY_MEADOW_STAGES } from "./consonantStages";
 
 const MEMORY_MEADOW_IMAGE = `${import.meta.env.BASE_URL}assets/images/backgrounds/memory_meadow.png`;
 
@@ -57,7 +57,7 @@ export function MemoryMeadowPage() {
         </section>
 
         <div className="absolute left-0 top-0 h-full w-full">
-          {MEMORY_MEADOW_STAGES.map((stage, index) => {
+          {CONSONANT_STAGES.map((stage, index) => {
             const completed = stage.stageNumber <= memoryMeadow.completedStages;
             const unlocked =
               completed || stage.stageNumber === memoryMeadow.completedStages + 1;
