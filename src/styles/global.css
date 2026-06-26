@@ -24,10 +24,3 @@ body {
   overscroll-behavior: none;
   touch-action: manipulation;
 }
-
-.game-viewport {
-  aspect-ratio: 16 / 9;
-  width: min(100vw, calc(100dvh * 16 / 9));
-  max-width: 100vw;
-  max-height: 100dvh;
-}
