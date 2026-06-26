@@ -19,7 +19,6 @@
   },
   "devDependencies": {
     "@eslint/js": "latest",
-    "@tailwindcss/postcss": "^4.3.1",
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
@@ -29,7 +28,7 @@
     "eslint-plugin-react-refresh": "latest",
     "globals": "latest",
     "postcss": "latest",
-    "tailwindcss": "latest",
+    "tailwindcss": "^3.4.19",
     "typescript": "latest",
     "typescript-eslint": "latest",
     "vite": "latest"
