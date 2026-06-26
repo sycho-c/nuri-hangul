@@ -24,6 +24,7 @@ type ProgressState = {
     regionId: RegionId,
     progress: Partial<Omit<RegionProgress, "id">>,
   ) => void;
+  completeMemoryMeadowStage: (stageNumber: number) => void;
 };
 
 const defaultRegions: Record<RegionId, RegionProgress> = {
@@ -38,7 +39,7 @@ const defaultRegions: Record<RegionId, RegionProgress> = {
     completedStages: 0,
     totalStages: 5,
     status: "locked",
-    teaserAvailable: true,
+    teaserAvailable: false,
   },
   "letter-shard-tower": {
     id: "letter-shard-tower",
@@ -74,10 +75,60 @@ export const useProgressStore = create<ProgressState>()(
             },
           },
         })),
+      completeMemoryMeadowStage: (stageNumber) =>
+        set((state) => {
+          const completedStages = Math.max(
+            state.regions["memory-meadow"].completedStages,
+            Math.min(stageNumber, state.regions["memory-meadow"].totalStages),
+          );
+          const memoryCompleted =
+            completedStages >= state.regions["memory-meadow"].totalStages;
+
+          return {
+            regions: {
+              ...state.regions,
+              "memory-meadow": {
+                ...state.regions["memory-meadow"],
+                completedStages,
+                status: memoryCompleted ? "completed" : "unlocked",
+              },
+              "echo-lake": {
+                ...state.regions["echo-lake"],
+                teaserAvailable:
+                  memoryCompleted ||
+                  state.regions["echo-lake"].teaserAvailable,
+              },
+            },
+          };
+        }),
     }),
     {
       name: "nuri-hangul-progress",
-      version: 1,
+      version: 2,
+      migrate: (persistedState) => {
+        const state = persistedState as ProgressState | undefined;
+
+        if (!state?.regions) {
+          return { regions: defaultRegions };
+        }
+
+        const memoryCompleted =
+          state.regions["memory-meadow"]?.completedStages >=
+          defaultRegions["memory-meadow"].totalStages;
+
+        return {
+          ...state,
+          regions: {
+            ...defaultRegions,
+            ...state.regions,
+            "echo-lake": {
+              ...defaultRegions["echo-lake"],
+              ...state.regions["echo-lake"],
+              teaserAvailable: memoryCompleted,
+            },
+          },
+        };
+      },
     },
   ),
 );
