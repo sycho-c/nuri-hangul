@@ -39,15 +39,22 @@ npm run preview
 
 ## Deploy
 
-Manual deploy to the `gh-pages` branch:
+GitHub Actions deployment is configured in `.github/workflows/deploy.yml`.
+The workflow builds with `npm run build` and publishes the `dist` folder to GitHub Pages.
+
+In GitHub repository settings, set `Settings` -> `Pages` -> `Source` to `GitHub Actions`.
+
+Manual deploy to the `gh-pages` branch is available as a fallback:
 
 ```bash
 npm run deploy
 ```
 
-GitHub Actions deployment is also configured in `.github/workflows/deploy.yml`.
 The Vite base path is set to `/nuri-hangul/` for project GitHub Pages hosting.
+React Router uses `HashRouter` for simple GitHub Pages refresh compatibility.
 
 ## Current Scope
 
-This commit initializes the web app skeleton, routing, dependencies, deployment setup, docs, and asset folders. Game UI and gameplay implementation are intentionally deferred.
+The current prototype includes boot fullscreen/orientation flow, title, intro story, world map, Memory Meadow consonant learning, Echo Lake teaser, parent gate, purchase mock, and unlock success flow.
+
+See `docs/DEPLOYMENT.md` for the full deployment guide and production checklist.
