@@ -5,6 +5,7 @@ import {
   RegionStatus,
   useProgressStore,
 } from "@features/progress/progressStore";
+import { ContainedBackground } from "@shared/components/ContainedBackground";
 import { GameShell } from "@shared/layouts/GameShell";
 
 type RegionMarker = {
@@ -93,13 +94,8 @@ export function WorldMapPage() {
 
   return (
     <GameShell>
-      <div className="relative h-full w-full overflow-hidden bg-[#8bc9e8]">
-        <img
-          src={WORLD_MAP_IMAGE}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-          draggable={false}
-        />
+      <div className="relative h-full w-full overflow-hidden bg-black">
+        <ContainedBackground src={WORLD_MAP_IMAGE} />
 
         <div className="absolute left-0 top-0 h-full w-full">
           {REGION_MARKERS.map((marker, index) => {

@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { ChoiceStage } from "@data/learningStages";
 import { RegionId, useProgressStore } from "@features/progress/progressStore";
+import { ContainedBackground } from "@shared/components/ContainedBackground";
 import { GameShell } from "@shared/layouts/GameShell";
 
 type RegionStageSelectPageProps = {
@@ -40,16 +41,10 @@ export function RegionStageSelectPage({
         className={`relative h-full w-full overflow-hidden ${accentClassName}`}
       >
         {backgroundUrl ? (
-          <img
-            src={backgroundUrl}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover"
-            draggable={false}
-          />
+          <ContainedBackground src={backgroundUrl} dim />
         ) : (
           <div className="absolute inset-0 bg-gradient-to-br from-sky-300 via-emerald-200 to-amber-100" />
         )}
-        <div className="absolute inset-0 bg-slate-950/10" />
 
         <button
           type="button"

@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { CONSONANT_STAGES } from "@data/consonantStages";
 import { useProgressStore } from "@features/progress/progressStore";
+import { ContainedBackground } from "@shared/components/ContainedBackground";
 import { GameShell } from "@shared/layouts/GameShell";
 
 const MEMORY_MEADOW_IMAGE = `${import.meta.env.BASE_URL}assets/images/backgrounds/memory_meadow.png`;
@@ -30,13 +31,8 @@ export function MemoryMeadowPage() {
 
   return (
     <GameShell>
-      <div className="relative h-full w-full overflow-hidden bg-emerald-200">
-        <img
-          src={MEMORY_MEADOW_IMAGE}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-          draggable={false}
-        />
+      <div className="relative h-full w-full overflow-hidden bg-black">
+        <ContainedBackground src={MEMORY_MEADOW_IMAGE} />
 
         <button
           type="button"

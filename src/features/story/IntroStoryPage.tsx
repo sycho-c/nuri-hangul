@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ContainedBackground } from "@shared/components/ContainedBackground";
 import { GameShell } from "@shared/layouts/GameShell";
 
 const introBackgroundUrl = `${import.meta.env.BASE_URL}assets/images/story/intro_erasing_letters.png`;
@@ -31,13 +32,8 @@ export function IntroStoryPage() {
 
   return (
     <GameShell>
-      <div className="relative h-full w-full overflow-hidden bg-slate-950 text-white">
-        <img
-          src={introBackgroundUrl}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-          draggable={false}
-        />
+      <div className="relative h-full w-full overflow-hidden bg-black text-white">
+        <ContainedBackground src={introBackgroundUrl} />
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/15 via-transparent to-slate-950/65" />
 
         <button

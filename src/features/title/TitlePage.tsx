@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { ContainedBackground } from "@shared/components/ContainedBackground";
 import { GameShell } from "@shared/layouts/GameShell";
 
 const titleBackgroundUrl = `${import.meta.env.BASE_URL}assets/images/backgrounds/title_screen.png`;
@@ -10,13 +11,8 @@ export function TitlePage() {
 
   return (
     <GameShell>
-      <div className="relative h-full w-full overflow-hidden bg-sky-200 text-slate-950">
-        <img
-          src={titleBackgroundUrl}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-          draggable={false}
-        />
+      <div className="relative h-full w-full overflow-hidden bg-black text-slate-950">
+        <ContainedBackground src={titleBackgroundUrl} />
         <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-emerald-950/20" />
 
         {floatingLetters.map((letter, index) => (
