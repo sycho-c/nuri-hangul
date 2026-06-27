@@ -121,24 +121,39 @@ export const useProgressStore = create<ProgressState>()(
             ...state.regions,
             "memory-meadow": {
               ...state.regions["memory-meadow"],
-              status: "unlocked",
+              status:
+                state.regions["memory-meadow"].status === "completed"
+                  ? "completed"
+                  : "unlocked",
             },
             "echo-lake": {
               ...state.regions["echo-lake"],
-              status: "unlocked",
+              status:
+                state.regions["echo-lake"].status === "completed"
+                  ? "completed"
+                  : "unlocked",
               teaserAvailable: false,
             },
             "letter-shard-tower": {
               ...state.regions["letter-shard-tower"],
-              status: "unlocked",
+              status:
+                state.regions["letter-shard-tower"].status === "completed"
+                  ? "completed"
+                  : "unlocked",
             },
             "nameless-village": {
               ...state.regions["nameless-village"],
-              status: "unlocked",
+              status:
+                state.regions["nameless-village"].status === "completed"
+                  ? "completed"
+                  : "unlocked",
             },
             "eraser-monster-castle": {
               ...state.regions["eraser-monster-castle"],
-              status: "unlocked",
+              status:
+                state.regions["eraser-monster-castle"].status === "completed"
+                  ? "completed"
+                  : "unlocked",
             },
           },
         })),

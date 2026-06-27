@@ -38,6 +38,7 @@ const REGION_MARKERS: RegionMarker[] = [
     x: 655,
     y: 355,
     width: 270,
+    route: "/region/letter-shard-tower",
   },
   {
     id: "nameless-village",
@@ -45,6 +46,7 @@ const REGION_MARKERS: RegionMarker[] = [
     x: 960,
     y: 315,
     width: 250,
+    route: "/region/nameless-village",
   },
   {
     id: "eraser-monster-castle",
@@ -52,6 +54,7 @@ const REGION_MARKERS: RegionMarker[] = [
     x: 930,
     y: 175,
     width: 290,
+    route: "/region/eraser-monster-castle",
   },
 ];
 

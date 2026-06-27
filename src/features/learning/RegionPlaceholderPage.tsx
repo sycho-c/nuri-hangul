@@ -4,6 +4,9 @@ import { GameShell } from "@shared/layouts/GameShell";
 const REGION_TITLES: Record<string, string> = {
   "memory-meadow": "기억의 초원",
   "echo-lake": "울림의 호수",
+  "letter-shard-tower": "글자 조각의 탑",
+  "nameless-village": "이름 없는 마을",
+  "eraser-monster-castle": "지우개 몬스터의 성",
 };
 
 export function RegionPlaceholderPage() {
