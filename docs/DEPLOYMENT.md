@@ -101,13 +101,14 @@ Use this only as a fallback. The GitHub Actions artifact deployment is the prima
    - title screen
    - intro story
    - world map
-   - Memory Meadow consonant stage
-   - Echo Lake teaser
-   - parent gate
-   - purchase mock
-   - unlock success
+   - Memory Meadow consonant stages
+   - Echo Lake vowel stages
+   - Letter Tower syllable stages
+   - Nameless Village word stages
+   - Monster Castle review
+   - Festival ending
 7. Refresh the browser on a deep route and confirm the app still loads.
-8. Return to the world map and confirm progress/unlock state persisted.
+8. Return to the world map and confirm progress state persisted.
 
 ## Production Checklist
 
@@ -122,4 +123,4 @@ Use this only as a fallback. The GitHub Actions artifact deployment is the prima
 - Mobile landscape fullscreen flow does not block unsupported browsers.
 - The orientation fallback overlay appears in portrait mobile cases.
 - Zustand localStorage progress persists after refresh.
-- Purchase screen remains clearly marked as mock/prototype.
+- Active GitHub Pages demo remains free and does not route to parent gate or purchase flows.

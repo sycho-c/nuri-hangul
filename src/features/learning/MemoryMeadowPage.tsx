@@ -84,14 +84,14 @@ export function MemoryMeadowPage() {
                 }`}
                 style={{ left: position.x, top: position.y }}
                 aria-label={`${stage.letter} ${stage.label}, ${
-                  completed ? "완료" : unlocked ? "진행 가능" : "잠김"
+                  completed ? "완료" : unlocked ? "진행 가능" : "다음 순서"
                 }`}
               >
                 <span className="text-[58px] font-black leading-none">
                   {stage.letter}
                 </span>
                 <span className="mt-2 text-[20px] font-black">
-                  {completed ? "완료" : unlocked ? "시작" : "잠김"}
+                  {completed ? "완료" : unlocked ? "시작" : "다음 순서"}
                 </span>
               </motion.button>
             );

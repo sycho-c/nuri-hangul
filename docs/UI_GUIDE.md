@@ -8,6 +8,6 @@ Principles:
 - Keep text short and high contrast.
 - Keep Hangul letters visually dominant during learning moments.
 - Use simple route-level screens before adding complex game UI.
-- Gate parent-only and purchase areas separately.
+- Keep all MVP demo regions accessible from the world map.
 
-Game UI is not implemented in the initialization step.
+The GitHub Pages web demo excludes monetization and parent-gate blocking flows from active navigation.

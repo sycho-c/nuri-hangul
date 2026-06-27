@@ -133,7 +133,7 @@ export function ConsonantLearningPage() {
       return;
     }
 
-    navigate("/region/memory-meadow");
+    navigate("/region/echo-lake");
   }
 
   return (

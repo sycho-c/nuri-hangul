@@ -8,6 +8,8 @@ Core places:
 - Story path: narrative introduction.
 - World map: lesson selection.
 - Learning stages: letter and word restoration areas.
-- Parent gate: adult-only settings and purchase boundaries.
+- Festival ending: completion celebration after all MVP regions.
 
 World details should stay bright, readable, and friendly for young children.
+
+The GitHub Pages web demo is a free full-use prototype. Parent-gate and purchase boundaries are not part of the active demo flow.

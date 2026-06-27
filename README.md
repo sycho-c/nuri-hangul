@@ -2,6 +2,8 @@
 
 GitHub Pages web MVP for a children's Korean learning game about restoring erased Hangul in a fantasy kingdom.
 
+This GitHub Pages web version is a free full-use prototype. Monetization and parent-gate flows are excluded from the active demo.
+
 ## Stack
 
 - Vite
@@ -55,6 +57,20 @@ React Router uses `HashRouter` for simple GitHub Pages refresh compatibility.
 
 ## Current Scope
 
-The current prototype includes boot fullscreen/orientation flow, title, intro story, world map, Memory Meadow consonant learning, Echo Lake teaser, parent gate, purchase mock, and unlock success flow.
+The current prototype includes boot fullscreen/orientation flow, title, intro story, world map, consonants, vowels, syllable combinations, simple words, final review, festival ending, and progress reset settings.
+
+Active route flow:
+
+- `/boot`
+- `/title`
+- `/story/intro`
+- `/world`
+- `/region/memory-meadow`
+- `/region/echo-lake`
+- `/region/letter-tower`
+- `/region/nameless-village`
+- `/region/monster-castle`
+- `/ending/festival`
+- `/settings`
 
 See `docs/DEPLOYMENT.md` for the full deployment guide and production checklist.

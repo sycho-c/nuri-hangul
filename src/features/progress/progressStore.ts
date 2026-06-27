@@ -4,29 +4,26 @@ import { persist } from "zustand/middleware";
 export type RegionId =
   | "memory-meadow"
   | "echo-lake"
-  | "letter-shard-tower"
+  | "letter-tower"
   | "nameless-village"
-  | "eraser-monster-castle";
+  | "monster-castle"
+  | "festival-ending";
 
-export type RegionStatus = "locked" | "unlocked" | "completed";
+export type RegionStatus = "available" | "in_progress" | "completed";
 
 export type RegionProgress = {
   id: RegionId;
   completedStages: number;
   totalStages: number;
   status: RegionStatus;
-  teaserAvailable?: boolean;
 };
 
 type ProgressState = {
+  freeDemoMode: true;
   regions: Record<RegionId, RegionProgress>;
-  setRegionProgress: (
-    regionId: RegionId,
-    progress: Partial<Omit<RegionProgress, "id">>,
-  ) => void;
+  completeRegionStage: (regionId: RegionId, stageNumber: number) => void;
   completeMemoryMeadowStage: (stageNumber: number) => void;
-  completeEchoLakeTeaser: () => void;
-  unlockMvpRegions: () => void;
+  resetProgress: () => void;
 };
 
 const defaultRegions: Record<RegionId, RegionProgress> = {
@@ -34,158 +31,141 @@ const defaultRegions: Record<RegionId, RegionProgress> = {
     id: "memory-meadow",
     completedStages: 0,
     totalStages: 5,
-    status: "unlocked",
+    status: "available",
   },
   "echo-lake": {
     id: "echo-lake",
     completedStages: 0,
-    totalStages: 1,
-    status: "locked",
-    teaserAvailable: false,
+    totalStages: 5,
+    status: "available",
   },
-  "letter-shard-tower": {
-    id: "letter-shard-tower",
+  "letter-tower": {
+    id: "letter-tower",
     completedStages: 0,
     totalStages: 5,
-    status: "locked",
+    status: "available",
   },
   "nameless-village": {
     id: "nameless-village",
     completedStages: 0,
     totalStages: 5,
-    status: "locked",
+    status: "available",
   },
-  "eraser-monster-castle": {
-    id: "eraser-monster-castle",
+  "monster-castle": {
+    id: "monster-castle",
+    completedStages: 0,
+    totalStages: 5,
+    status: "available",
+  },
+  "festival-ending": {
+    id: "festival-ending",
     completedStages: 0,
     totalStages: 1,
-    status: "locked",
+    status: "available",
   },
 };
+
+function getProgressStatus(
+  completedStages: number,
+  totalStages: number,
+): RegionStatus {
+  if (completedStages >= totalStages) return "completed";
+  if (completedStages > 0) return "in_progress";
+  return "available";
+}
+
+function normalizeRegions(
+  regions?: Partial<Record<string, Partial<RegionProgress>>>,
+) {
+  const oldIdMap: Record<string, RegionId> = {
+    "letter-shard-tower": "letter-tower",
+    "eraser-monster-castle": "monster-castle",
+  };
+
+  const normalized = { ...defaultRegions };
+
+  Object.entries(regions ?? {}).forEach(([rawId, region]) => {
+    const id = (oldIdMap[rawId] ?? rawId) as RegionId;
+
+    if (!(id in normalized)) return;
+
+    const base = normalized[id];
+    const completedStages = Math.min(
+      Math.max(region?.completedStages ?? base.completedStages, 0),
+      base.totalStages,
+    );
+
+    normalized[id] = {
+      ...base,
+      completedStages,
+      status: getProgressStatus(completedStages, base.totalStages),
+    };
+  });
+
+  return normalized;
+}
 
 export const useProgressStore = create<ProgressState>()(
   persist(
     (set) => ({
+      freeDemoMode: true,
       regions: defaultRegions,
-      setRegionProgress: (regionId, progress) =>
-        set((state) => ({
-          regions: {
-            ...state.regions,
-            [regionId]: {
-              ...state.regions[regionId],
-              ...progress,
-            },
-          },
-        })),
-      completeMemoryMeadowStage: (stageNumber) =>
+      completeRegionStage: (regionId, stageNumber) =>
         set((state) => {
-          const completedStages = Math.max(
-            state.regions["memory-meadow"].completedStages,
-            Math.min(stageNumber, state.regions["memory-meadow"].totalStages),
+          const region = state.regions[regionId];
+          const completedStages = Math.min(
+            Math.max(region.completedStages, stageNumber),
+            region.totalStages,
           );
-          const memoryCompleted =
-            completedStages >= state.regions["memory-meadow"].totalStages;
 
           return {
+            freeDemoMode: true,
             regions: {
               ...state.regions,
-              "memory-meadow": {
-                ...state.regions["memory-meadow"],
+              [regionId]: {
+                ...region,
                 completedStages,
-                status: memoryCompleted ? "completed" : "unlocked",
-              },
-              "echo-lake": {
-                ...state.regions["echo-lake"],
-                teaserAvailable:
-                  memoryCompleted ||
-                  state.regions["echo-lake"].teaserAvailable,
+                status: getProgressStatus(completedStages, region.totalStages),
               },
             },
           };
         }),
-      completeEchoLakeTeaser: () =>
-        set((state) => ({
-          regions: {
-            ...state.regions,
-            "echo-lake": {
-              ...state.regions["echo-lake"],
-              completedStages: 1,
-              status: "locked",
-              teaserAvailable: false,
+      completeMemoryMeadowStage: (stageNumber) =>
+        set((state) => {
+          const region = state.regions["memory-meadow"];
+          const completedStages = Math.min(
+            Math.max(region.completedStages, stageNumber),
+            region.totalStages,
+          );
+
+          return {
+            freeDemoMode: true,
+            regions: {
+              ...state.regions,
+              "memory-meadow": {
+                ...region,
+                completedStages,
+                status: getProgressStatus(completedStages, region.totalStages),
+              },
             },
-          },
-        })),
-      unlockMvpRegions: () =>
-        set((state) => ({
-          regions: {
-            ...state.regions,
-            "memory-meadow": {
-              ...state.regions["memory-meadow"],
-              status:
-                state.regions["memory-meadow"].status === "completed"
-                  ? "completed"
-                  : "unlocked",
-            },
-            "echo-lake": {
-              ...state.regions["echo-lake"],
-              status:
-                state.regions["echo-lake"].status === "completed"
-                  ? "completed"
-                  : "unlocked",
-              teaserAvailable: false,
-            },
-            "letter-shard-tower": {
-              ...state.regions["letter-shard-tower"],
-              status:
-                state.regions["letter-shard-tower"].status === "completed"
-                  ? "completed"
-                  : "unlocked",
-            },
-            "nameless-village": {
-              ...state.regions["nameless-village"],
-              status:
-                state.regions["nameless-village"].status === "completed"
-                  ? "completed"
-                  : "unlocked",
-            },
-            "eraser-monster-castle": {
-              ...state.regions["eraser-monster-castle"],
-              status:
-                state.regions["eraser-monster-castle"].status === "completed"
-                  ? "completed"
-                  : "unlocked",
-            },
-          },
-        })),
+          };
+        }),
+      resetProgress: () => ({
+        freeDemoMode: true,
+        regions: defaultRegions,
+      }),
     }),
     {
       name: "nuri-hangul-progress",
-      version: 3,
+      version: 4,
       migrate: (persistedState) => {
-        const state = persistedState as ProgressState | undefined;
-
-        if (!state?.regions) {
-          return { regions: defaultRegions };
-        }
-
-        const memoryCompleted =
-          state.regions["memory-meadow"]?.completedStages >=
-          defaultRegions["memory-meadow"].totalStages;
-        const echoCompleted = state.regions["echo-lake"]?.completedStages >= 1;
+        const state = persistedState as
+          | { regions?: Partial<Record<string, Partial<RegionProgress>>> }
+          | undefined;
 
         return {
-          ...state,
-          regions: {
-            ...defaultRegions,
-            ...state.regions,
-            "echo-lake": {
-              ...defaultRegions["echo-lake"],
-              ...state.regions["echo-lake"],
-              totalStages: 1,
-              status: "locked",
-              teaserAvailable: memoryCompleted && !echoCompleted,
-            },
-          },
+          freeDemoMode: true,
+          regions: normalizeRegions(state?.regions),
         };
       },
     },

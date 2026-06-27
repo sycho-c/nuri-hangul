@@ -1,5 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { GameShell } from "@shared/layouts/GameShell";
 
@@ -8,7 +7,6 @@ const floatingLetters = ["ㄱ", "ㄴ", "ㅏ", "ㅜ", "ㅎ"];
 
 export function TitlePage() {
   const navigate = useNavigate();
-  const [parentModalOpen, setParentModalOpen] = useState(false);
 
   return (
     <GameShell>
@@ -66,44 +64,9 @@ export function TitlePage() {
               새 모험 시작
             </TitleButton>
             <TitleButton onClick={() => navigate("/world")}>이어하기</TitleButton>
-            <TitleButton onClick={() => setParentModalOpen(true)}>
-              보호자 설정
-            </TitleButton>
+            <TitleButton onClick={() => navigate("/settings")}>설정</TitleButton>
           </div>
         </section>
-
-        <AnimatePresence>
-          {parentModalOpen ? (
-            <motion.div
-              className="absolute inset-0 z-30 flex items-center justify-center bg-slate-950/65 px-12 backdrop-blur-sm"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            >
-              <motion.dialog
-                open
-                className="m-0 w-[620px] max-w-full rounded-[2rem] bg-white p-9 text-center text-slate-950 shadow-2xl"
-                initial={{ scale: 0.92, y: 18 }}
-                animate={{ scale: 1, y: 0 }}
-                exit={{ scale: 0.92, y: 18 }}
-              >
-                <h2 className="text-4xl font-black">보호자 설정</h2>
-                <p className="mt-4 text-2xl font-bold text-slate-700">
-                  보호자 설정 화면은 다음 단계에서 만들 예정입니다.
-                </p>
-                <motion.button
-                  type="button"
-                  onClick={() => setParentModalOpen(false)}
-                  className="mt-8 rounded-2xl bg-slate-950 px-10 py-4 text-2xl font-black text-white"
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.96 }}
-                >
-                  닫기
-                </motion.button>
-              </motion.dialog>
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
       </div>
     </GameShell>
   );
