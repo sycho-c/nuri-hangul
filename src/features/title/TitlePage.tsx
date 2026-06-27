@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { useProgressStore } from "@features/progress/progressStore";
 import { ContainedBackground } from "@shared/components/ContainedBackground";
 import { GameShell } from "@shared/layouts/GameShell";
 
@@ -8,6 +9,12 @@ const floatingLetters = ["ㄱ", "ㄴ", "ㅏ", "ㅜ", "ㅎ"];
 
 export function TitlePage() {
   const navigate = useNavigate();
+  const resetProgress = useProgressStore((state) => state.resetProgress);
+
+  function startNewAdventure() {
+    resetProgress();
+    navigate("/story/intro");
+  }
 
   return (
     <GameShell>
@@ -56,7 +63,7 @@ export function TitlePage() {
           </motion.div>
 
           <div className="mt-10 grid w-[760px] max-w-full grid-cols-1 gap-5">
-            <TitleButton onClick={() => navigate("/story/intro")} primary>
+            <TitleButton onClick={startNewAdventure} primary>
               새 모험 시작
             </TitleButton>
             <TitleButton onClick={() => navigate("/world")}>이어하기</TitleButton>

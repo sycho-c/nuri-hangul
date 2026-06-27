@@ -26,44 +26,46 @@ type ProgressState = {
   resetProgress: () => void;
 };
 
-const defaultRegions: Record<RegionId, RegionProgress> = {
-  "memory-meadow": {
-    id: "memory-meadow",
-    completedStages: 0,
-    totalStages: 5,
-    status: "available",
-  },
-  "echo-lake": {
-    id: "echo-lake",
-    completedStages: 0,
-    totalStages: 5,
-    status: "available",
-  },
-  "letter-tower": {
-    id: "letter-tower",
-    completedStages: 0,
-    totalStages: 5,
-    status: "available",
-  },
-  "nameless-village": {
-    id: "nameless-village",
-    completedStages: 0,
-    totalStages: 5,
-    status: "available",
-  },
-  "monster-castle": {
-    id: "monster-castle",
-    completedStages: 0,
-    totalStages: 5,
-    status: "available",
-  },
-  "festival-ending": {
-    id: "festival-ending",
-    completedStages: 0,
-    totalStages: 1,
-    status: "available",
-  },
-};
+function createDefaultRegions(): Record<RegionId, RegionProgress> {
+  return {
+    "memory-meadow": {
+      id: "memory-meadow",
+      completedStages: 0,
+      totalStages: 5,
+      status: "available",
+    },
+    "echo-lake": {
+      id: "echo-lake",
+      completedStages: 0,
+      totalStages: 5,
+      status: "available",
+    },
+    "letter-tower": {
+      id: "letter-tower",
+      completedStages: 0,
+      totalStages: 5,
+      status: "available",
+    },
+    "nameless-village": {
+      id: "nameless-village",
+      completedStages: 0,
+      totalStages: 5,
+      status: "available",
+    },
+    "monster-castle": {
+      id: "monster-castle",
+      completedStages: 0,
+      totalStages: 5,
+      status: "available",
+    },
+    "festival-ending": {
+      id: "festival-ending",
+      completedStages: 0,
+      totalStages: 1,
+      status: "available",
+    },
+  };
+}
 
 function getProgressStatus(
   completedStages: number,
@@ -82,7 +84,7 @@ function normalizeRegions(
     "eraser-monster-castle": "monster-castle",
   };
 
-  const normalized = { ...defaultRegions };
+  const normalized = createDefaultRegions();
 
   Object.entries(regions ?? {}).forEach(([rawId, region]) => {
     const id = (oldIdMap[rawId] ?? rawId) as RegionId;
@@ -109,7 +111,7 @@ export const useProgressStore = create<ProgressState>()(
   persist(
     (set) => ({
       freeDemoMode: true,
-      regions: defaultRegions,
+      regions: createDefaultRegions(),
       completeRegionStage: (regionId, stageNumber) =>
         set((state) => {
           const region = state.regions[regionId];
@@ -150,10 +152,11 @@ export const useProgressStore = create<ProgressState>()(
             },
           };
         }),
-      resetProgress: () => ({
-        freeDemoMode: true,
-        regions: defaultRegions,
-      }),
+      resetProgress: () =>
+        set({
+          freeDemoMode: true,
+          regions: createDefaultRegions(),
+        }),
     }),
     {
       name: "nuri-hangul-progress",
