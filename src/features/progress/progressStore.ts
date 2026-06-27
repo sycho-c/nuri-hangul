@@ -26,6 +26,7 @@ type ProgressState = {
   ) => void;
   completeMemoryMeadowStage: (stageNumber: number) => void;
   completeEchoLakeTeaser: () => void;
+  unlockMvpRegions: () => void;
 };
 
 const defaultRegions: Record<RegionId, RegionProgress> = {
@@ -111,6 +112,33 @@ export const useProgressStore = create<ProgressState>()(
               completedStages: 1,
               status: "locked",
               teaserAvailable: false,
+            },
+          },
+        })),
+      unlockMvpRegions: () =>
+        set((state) => ({
+          regions: {
+            ...state.regions,
+            "memory-meadow": {
+              ...state.regions["memory-meadow"],
+              status: "unlocked",
+            },
+            "echo-lake": {
+              ...state.regions["echo-lake"],
+              status: "unlocked",
+              teaserAvailable: false,
+            },
+            "letter-shard-tower": {
+              ...state.regions["letter-shard-tower"],
+              status: "unlocked",
+            },
+            "nameless-village": {
+              ...state.regions["nameless-village"],
+              status: "unlocked",
+            },
+            "eraser-monster-castle": {
+              ...state.regions["eraser-monster-castle"],
+              status: "unlocked",
             },
           },
         })),
