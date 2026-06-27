@@ -191,18 +191,27 @@ export function WorldMapPage() {
                   🔒
                 </div>
                 <h2 className="mt-5 text-[38px] font-black">
-                  아직 잠겨 있어요
+                  이 길은 아직 잠겨 있어요.
                 </h2>
                 <p className="mt-3 text-[24px] font-extrabold leading-snug">
-                  {lockedRegion.name}은 앞의 글자를 되찾으면 열려요.
+                  보호자와 함께 열 수 있어요.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setLockedRegion(null)}
-                  className="mt-7 rounded-full bg-sky-500 px-10 py-4 text-[24px] font-black text-white shadow-lg transition hover:bg-sky-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-200"
-                >
-                  알겠어요
-                </button>
+                <div className="mt-7 flex justify-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => navigate("/parent-gate")}
+                    className="rounded-full bg-amber-400 px-8 py-4 text-[23px] font-black text-amber-950 shadow-lg transition hover:bg-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-100"
+                  >
+                    보호자 부르기
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLockedRegion(null)}
+                    className="rounded-full bg-sky-500 px-8 py-4 text-[23px] font-black text-white shadow-lg transition hover:bg-sky-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-200"
+                  >
+                    돌아가기
+                  </button>
+                </div>
               </motion.div>
             </motion.div>
           ) : null}

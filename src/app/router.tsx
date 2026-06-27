@@ -5,6 +5,7 @@ import { EchoLakePage } from "@features/learning/EchoLakePage";
 import { MemoryMeadowPage } from "@features/learning/MemoryMeadowPage";
 import { RegionPlaceholderPage } from "@features/learning/RegionPlaceholderPage";
 import { ParentGatePage } from "@features/parent-gate/ParentGatePage";
+import { PurchasePage } from "@features/purchase/PurchasePage";
 import { IntroStoryPage } from "@features/story/IntroStoryPage";
 import { TitlePage } from "@features/title/TitlePage";
 import { WorldMapPage } from "@features/world-map/WorldMapPage";
@@ -25,6 +26,7 @@ export function AppRouter() {
           element={<ConsonantLearningPage />}
         />
         <Route path="/parent-gate" element={<ParentGatePage />} />
+        <Route path="/purchase" element={<PurchasePage />} />
       </Routes>
     </HashRouter>
   );
